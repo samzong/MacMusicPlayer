@@ -63,3 +63,13 @@ Use a short, descriptive heading and these fields. Evidence should use repositor
 - Evidence: `git show v0.6.0:MacMusicPlayer/Info.plist`; issue #97; the `Verify SemVer tag and tracked Info.plist` release step.
 - Verification: The corrected workflow rejected malformed tags and a mismatched plist. Channel and DMG path probes detected injected faults. The audit reports both workflow checks as `match`, with only historical tag parity unresolved.
 - Follow-up: At the next separately authorized release, commit matching version metadata before tagging, then rerun the version audit. Do not move `v0.6.0` to clear the finding.
+
+### Check app resources away from the build directory
+
+- Applies to: Changes to SwiftPM resources or the app bundle layout.
+- Problem: The menu bar could crash at startup after the app left the build machine.
+- Cause: The native SwiftPM builder looked for the resource bundle at the app root or in the build directory. The Makefile put it in `Contents/Resources`.
+- Action: The Makefile copies the menu bar images into `Contents/Resources`. The packaged app uses `Bundle.main`. Direct SwiftPM runs use `Bundle.module`.
+- Evidence: In [PR #100](https://github.com/samzong/MacMusicPlayer/pull/100), an AppKit probe of `StatusMenuController.updateStatusBarIcon()` exited with status 133 at `f4b61f3` after the build directory moved.
+- Verification: Copy the app outside the build directory and move that directory out of reach. The probe loaded both resolutions and both playback states with the native and Swift Build backends after the fix.
+- Follow-up: Repeat this check when changing resource lookup. Packaging alone cannot detect a dependency on the build directory.

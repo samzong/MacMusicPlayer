@@ -21,8 +21,6 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     private weak var feelingLuckyItem: NSMenuItem?
     private weak var actionTarget: AppDelegate?
 
-    private let statusBarSymbolConfiguration = NSImage.SymbolConfiguration(pointSize: 18, weight: .medium, scale: .medium)
-
     init(playerManager: PlayerManager,
          sleepManager: SleepManager,
          launchManager: LaunchManager,
@@ -162,16 +160,19 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 
     func updateStatusBarIcon() {
-        setStatusBarIcon(playerManager.isPlaying ? "headphones.circle.fill" : "headphones.circle", accessibilityDescription: "Music")
+        let bundle = Bundle.main.bundleURL.pathExtension == "app" ? Bundle.main : Bundle.module
+        let image = bundle.image(forResource: playerManager.isPlaying ? "PlayingTemplate" : "IdleTemplate")
+        image?.accessibilityDescription = "Music"
+        setStatusBarIcon(image)
     }
 
     func showTemporaryRefreshingIcon() {
-        setStatusBarIcon("arrow.clockwise", accessibilityDescription: "Refreshing")
+        let image = NSImage(systemSymbolName: "arrow.clockwise", accessibilityDescription: "Refreshing")
+        setStatusBarIcon(image?.withSymbolConfiguration(.init(pointSize: 18, weight: .medium, scale: .medium)))
     }
 
-    private func setStatusBarIcon(_ symbolName: String, accessibilityDescription: String) {
+    private func setStatusBarIcon(_ image: NSImage?) {
         guard let button = statusItem?.button else { return }
-        let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: accessibilityDescription)?.withSymbolConfiguration(statusBarSymbolConfiguration)
         image?.isTemplate = true
         button.image = image
         button.imageScaling = .scaleProportionallyDown
