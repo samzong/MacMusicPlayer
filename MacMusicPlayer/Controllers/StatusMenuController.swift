@@ -160,7 +160,8 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
     }
 
     func updateStatusBarIcon() {
-        let image = Bundle.module.image(forResource: playerManager.isPlaying ? "PlayingTemplate" : "IdleTemplate")
+        let bundle = Bundle.main.bundleURL.pathExtension == "app" ? Bundle.main : Bundle.module
+        let image = bundle.image(forResource: playerManager.isPlaying ? "PlayingTemplate" : "IdleTemplate")
         image?.accessibilityDescription = "Music"
         setStatusBarIcon(image)
     }
