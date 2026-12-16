@@ -8,7 +8,8 @@ let package = Package(
         .executableTarget(
             name: "MacMusicPlayer",
             path: "MacMusicPlayer",
-            exclude: ["Info.plist", "Assets.xcassets", "Resources"]
+            exclude: ["Info.plist", "Assets.xcassets", "Resources/Localization"],
+            resources: [.process("Resources/MenuBar")]
         ),
         .testTarget(
             name: "MacMusicPlayerTests",

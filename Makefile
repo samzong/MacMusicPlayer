@@ -73,7 +73,9 @@ build: menubar-guard ## Build the Release app into build/
 	$(SWIFT_BUILD)
 	rm -rf "$(BUILT_APP_PATH)" "$(ICONSET)"
 	mkdir -p "$(BUILT_APP_PATH)/Contents/MacOS" "$(BUILT_APP_PATH)/Contents/Resources" "$(ICONSET)"
-	cp "$$($(SWIFT_BUILD) --show-bin-path)/$(APP_NAME)" "$(BUILT_APP_PATH)/Contents/MacOS/"
+	bin="$$($(SWIFT_BUILD) --show-bin-path)" && \
+		cp "$$bin/$(APP_NAME)" "$(BUILT_APP_PATH)/Contents/MacOS/" && \
+		cp -R "$$bin/$(APP_NAME)_$(APP_NAME).bundle" "$(BUILT_APP_PATH)/Contents/Resources/"
 	@linked=$$(vtool -show-build "$(BUILT_APP_PATH)/Contents/MacOS/$(APP_NAME)" | awk '$$1 == "sdk" {print $$2}'); \
 	if [ "$$linked" != "$(SDK_VERSION)" ]; then \
 		echo "❌ Binary records SDK $$linked, expected $(SDK_VERSION); macOS would run it in legacy appearance mode."; \
