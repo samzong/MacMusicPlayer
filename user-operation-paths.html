@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search and play a local song MacMusicPlayer</title>
+    <meta name="description" content="Run make build from the repository root on macOS. Use a test account with an empty library or a separate copy with a uni">
+    <meta name="keywords" content="macOS, music player, menu bar, AppKit, seamless,macOS Integration, exceptional, user experience, Minimalist Design,Audio Player">
+    <link rel="stylesheet" type="text/css" href="css/main.css?v=1.34.5">
+    <link rel="stylesheet" type="text/css" href="css/tocbot.css?v=1.34.5">
+    <link rel="stylesheet" type="text/css" href="css/media.css?v=1.34.5">
+    <link rel="stylesheet" type="text/css" href="css/sidebar.css?v=1.34.5">
+    <link rel="stylesheet" type="text/css" href="css/copy.css?v=1.34.5">
+    <link rel="stylesheet" type="text/css" href="css/demo-preview.css?v=1.34.5">
+    <link rel="icon" href="MacMusicPlayer/Assets.xcassets/AppIcon.appiconset/icon_512x512_2x.png" type="image/x-icon">
+    <script src="js/copy.js?v=1.34.5"></script>
+    <script src="js/dark-mode.js?v=1.34.5"></script>
+    <script src="js/markdown-style.js?v=1.34.5"></script>
+  </head>
+  <body id="idoctotop"><a href="#idoctotop" class="gototop">top</a>
+    <header class="header">
+      <article class="inner warpper" style="max-width:720px;"><a class="logo" href="index.html"><img alt="MacMusicPlayer logo" src="MacMusicPlayer/Assets.xcassets/AppIcon.appiconset/icon_512x512_2x.png">
+<span class="title">MacMusicPlayer</span></a>
+        <div class="content">
+          <ul class="menu">
+            <li><a href="index.html" target="" class="">Home</a></li>
+            <li><a href="https://github.com/samzong" target="__blank" class="">About</a></li>
+          </ul><a href="https://github.com/samzong/MacMusicPlayer" target="_blank" rel="noopener noreferrer" title="Github" name="Github" class="github"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg></a>
+          <dark-mode permanent=""></dark-mode>
+        </div>
+      </article>
+    </header>
+    <div style="max-width:720px;" class="warpper-content warpper notocs">
+      <markdown-style theme-auto-switch-disabled="">
+        <h1 id="search-and-play-a-local-song"><a aria-hidden="true" tabindex="-1" href="#search-and-play-a-local-song" class="anchor"><span class="icon icon-link"></span></a>Search and play a local song</h1>
+        <p>Run <code>make build</code> from the repository root on macOS. Use a test account with an empty library or a separate copy with a unique bundle ID. Keep the picker in front during the run.</p>
+        <ol>
+          <li>Prepare 5,000 playable files named <code>Band BB - Song NNNN.m4a</code>. Use numbers 0000 through 4999. Set BB to the two-digit remainder of NNNN divided by 26.</li>
+          <li>Open <code>build/MacMusicPlayer.app</code> with that folder as the current library. Start with no saved track.</li>
+          <li>Time startup from launch until all 5,000 rows exist and the first seven show both title and artist.</li>
+          <li>Type <code>4980</code> one digit at a time. Press Return. The picker closes and Song 4980 plays.</li>
+          <li>Reopen the same app. Make sure that the picker shows Song 4980 and the Pause button.</li>
+          <li>Type <code>498</code>. Make sure that the picker lists 15 results and selects Song 0498.</li>
+          <li>Click Next, Pause, then Play. Make sure that Song 4981 plays and Song 0498 stays selected.</li>
+          <li>Press Down, then Pause. Make sure that Song 1498 stays selected.</li>
+          <li>Clear the search. Search for <code>14 - sOnG 4980</code>. Only Song 4980 matches. Append <code>z</code> for no results, then delete it to restore the match.</li>
+          <li>Quit the test instance. Remove only the test files and the temporary app copy.</li>
+        </ol>
+        <p>On December 19, 2026, the macOS Accessibility API confirmed these states on the release build with the picker changes. The baseline was <code>1cf5bc8</code>. Accessibility button timings include AppKit's press animation. The run used silent audio and did not measure sound output.</p>
+      </markdown-style>
+    </div>
+    <script src="js/demo-preview.js?v=1.34.5"></script>
+    <div class="footer warpper" style="max-width:720px;">Copyright © 2026 <a href="https://github.com/samzong" target="_blank">samzong</a><br>
+      <script>
+  function downloadLatest() {
+    if (navigator.platform.toLowerCase().includes('mac')) {
+      window.location.href = 'https://github.com/samzong/MacMusicPlayer/releases/latest';
+    } else {
+      window.open('https://github.com/samzong/MacMusicPlayer/releases/latest', '_blank');
+    }
+  }
+</script>
+    </div>
+    <script src="js/tocbot.js?v=1.34.5"></script>
+  </body>
+</html>
