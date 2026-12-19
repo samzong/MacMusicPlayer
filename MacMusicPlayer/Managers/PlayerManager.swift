@@ -186,7 +186,7 @@ class PlayerManager: NSObject {
                 }
 
                 let track = existingTracksByPath[fileURL.path]
-                    ?? Track(id: UUID(), title: title, artist: artist, url: fileURL)
+                    ?? Track(id: UUID(), title: title, artist: artist, url: fileURL, fileName: fileName)
                 newPlaylist.append(track)
             }
         }

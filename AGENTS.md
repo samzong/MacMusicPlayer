@@ -73,3 +73,13 @@ Use a short, descriptive heading and these fields. Evidence should use repositor
 - Evidence: In [PR #100](https://github.com/samzong/MacMusicPlayer/pull/100), an AppKit probe of `StatusMenuController.updateStatusBarIcon()` exited with status 133 at `f4b61f3` after the build directory moved.
 - Verification: Copy the app outside the build directory and move that directory out of reach. The probe loaded both resolutions and both playback states with the native and Swift Build backends after the fix.
 - Follow-up: Repeat this check when changing resource lookup. Packaging alone cannot detect a dependency on the build directory.
+
+### Preserve the selected song when playback changes
+
+- Applies to: Song picker filtering and playback notifications.
+- Problem: On a 5,000-song library, playback changes repeated the search. A trial that only called `reloadData()` lost the keyboard selection.
+- Cause: Playback notifications called `filterTracks`. Reloading the table without restoring the selected track left no selected row.
+- Action: Reuse the filtered rows for playback changes. Pass the selected track ID to `reloadTracks(selectedID:)` before the table reloads.
+- Evidence: On `1cf5bc8`, `sample` showed `filterTracks` under `synchronizeLibrary`. The trial returned an empty `AXSelectedRows` after Next, Pause, and Play.
+- Verification: The [picker playback sequence](docs/user-operation-paths.md) kept Song 0498 selected while Song 4981 played. The Down key then selected Song 1498.
+- Follow-up: Repeat the sequence when the picker changes. The unit tests do not exercise AppKit selection.

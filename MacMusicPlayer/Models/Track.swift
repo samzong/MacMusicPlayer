@@ -5,4 +5,5 @@ struct Track: Identifiable {
     let title: String
     let artist: String
     let url: URL
+    let fileName: String
 }
