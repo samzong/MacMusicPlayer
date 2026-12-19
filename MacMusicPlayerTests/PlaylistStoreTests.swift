@@ -5,7 +5,7 @@ final class PlaylistStoreTests: XCTestCase {
     private func makeStore(count: Int, current: Int = 0) -> PlaylistStore {
         let store = PlaylistStore()
         store.setTracks((0..<count).map {
-            Track(id: UUID(), title: "Title \($0)", artist: "Artist", url: URL(fileURLWithPath: "/music/\($0).mp3"))
+            Track(id: UUID(), title: "Title \($0)", artist: "Artist", url: URL(fileURLWithPath: "/music/\($0).mp3"), fileName: "\($0)")
         })
         store.setCurrentIndex(current)
         return store

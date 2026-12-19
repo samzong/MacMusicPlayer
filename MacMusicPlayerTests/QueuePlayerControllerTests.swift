@@ -28,7 +28,7 @@ final class QueuePlayerControllerTests: XCTestCase {
                 stopped.fulfill()
             }
         }
-        controller.setQueue([Track(id: UUID(), title: "Broken", artist: "", url: url)], startingAt: 0)
+        controller.setQueue([Track(id: UUID(), title: "Broken", artist: "", url: url, fileName: "broken")], startingAt: 0)
         controller.play()
 
         wait(for: [cleared, stopped], timeout: 5)
